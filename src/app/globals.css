@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "../../design/tokens.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: var(--lt-radius);
+  --background: var(--lt-bg);
+  --foreground: var(--lt-ink);
+  --card: var(--lt-surface);
+  --card-foreground: var(--lt-ink);
+  --popover: var(--lt-surface);
+  --popover-foreground: var(--lt-ink);
+  --primary: var(--lt-brand);
+  --primary-foreground: var(--lt-on-brand);
+  --secondary: var(--lt-surface-2);
+  --secondary-foreground: var(--lt-ink);
+  --muted: var(--lt-surface-2);
+  --muted-foreground: var(--lt-muted);
+  --accent: var(--lt-surface-2);
+  --accent-foreground: var(--lt-ink);
+  --destructive: var(--lt-critical);
+  --border: var(--lt-border);
+  --input: var(--lt-border-strong);
+  --ring: var(--lt-brand);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-surface: var(--lt-surface);
+  --color-surface-2: var(--lt-surface-2);
+  --color-sidebar: var(--lt-sidebar);
+  --color-ink: var(--lt-ink);
+  --color-ink-2: var(--lt-ink-2);
+  --color-faint: var(--lt-faint);
+  --color-border-strong: var(--lt-border-strong);
+  --color-brand: var(--lt-brand);
+  --color-brand-hover: var(--lt-brand-hover);
+  --color-brand-soft: var(--lt-brand-soft);
+  --color-critical: var(--lt-critical);
+  --color-critical-bg: var(--lt-critical-bg);
+  --color-urgent: var(--lt-urgent);
+  --color-urgent-bg: var(--lt-urgent-bg);
+  --color-attention: var(--lt-attention);
+  --color-attention-bg: var(--lt-attention-bg);
+  --color-normal: var(--lt-normal);
+  --color-normal-bg: var(--lt-normal-bg);
+  --color-info: var(--lt-info);
+  --color-info-bg: var(--lt-info-bg);
+
+  --radius-sm: calc(var(--radius) * 0.66);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.33);
+  --radius-xl: calc(var(--radius) * 1.66);
+
+  --shadow-xs: var(--lt-shadow-sm);
+  --shadow-pop: var(--lt-shadow-pop);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    font-feature-settings: "cv11", "ss01";
+  }
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--lt-focus);
+  }
+  ::selection {
+    background: var(--lt-brand-soft);
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum", "cv11";
+  }
+  .text-label {
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--lt-muted);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    font-size: 11px;
+  }
+  .print-full {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+}

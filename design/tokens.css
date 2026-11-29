@@ -1,0 +1,63 @@
+/* =============================================================================
+   Lastro · Design tokens (fonte única da identidade visual)
+   -----------------------------------------------------------------------------
+   Nome "Lastro" e paleta são PROVISÓRIOS até aprovação da marca.
+   Para mudar a identidade, edite somente este arquivo.
+
+   Conceito: "instrumento de precisão". Neutros grafite levemente quentes,
+   uma cor de marca escura (verde-petróleo) usada com parcimônia e cores de
+   status dessaturadas, legíveis em tabelas densas. Sem gradientes, sombras
+   quase imperceptíveis, cantos discretos (6px).
+   ============================================================================= */
+
+:root {
+  /* Superfícies */
+  --lt-bg: #f7f7f5;            /* fundo da aplicação (off-white quente) */
+  --lt-surface: #ffffff;       /* painéis, tabelas, formulários */
+  --lt-surface-2: #f1f1ee;     /* cabeçalhos de tabela, áreas recuadas */
+  --lt-sidebar: #f1f1ee;
+
+  /* Texto */
+  --lt-ink: #16181b;           /* texto principal */
+  --lt-ink-2: #3b4047;         /* texto secundário forte */
+  --lt-muted: #6b7079;         /* rótulos, metadados */
+  --lt-faint: #9a9ea5;         /* placeholders, eixos */
+
+  /* Linhas */
+  --lt-border: #e3e3df;
+  --lt-border-strong: #d0d0ca;
+
+  /* Marca: verde-petróleo */
+  --lt-brand: #1d5c57;
+  --lt-brand-hover: #174a46;
+  --lt-brand-soft: #e7efed;
+  --lt-on-brand: #ffffff;
+
+  /* Status de estoque (texto · fundo · traço) */
+  --lt-critical: #b3261e;
+  --lt-critical-bg: #fbeeec;
+  --lt-urgent: #b85a0d;
+  --lt-urgent-bg: #fcf1e6;
+  --lt-attention: #8a6d00;
+  --lt-attention-bg: #f8f3df;
+  --lt-normal: #2c6e49;
+  --lt-normal-bg: #ebf4ee;
+  --lt-info: #2f5a8a;
+  --lt-info-bg: #ebf1f8;
+
+  /* Série de gráficos (validada para contraste em fundo claro) */
+  --lt-chart-1: #008a7c;  /* validado: dataviz validate_palette (light) */
+  --lt-chart-2: #c27714;
+  --lt-chart-3: #4f6fc0;
+  --lt-chart-4: #a64d84;
+
+  /* Forma */
+  --lt-radius: 6px;
+  --lt-shadow-sm: 0 1px 2px rgb(22 24 27 / 0.04);
+  --lt-shadow-pop: 0 8px 24px rgb(22 24 27 / 0.10), 0 1px 2px rgb(22 24 27 / 0.06);
+  --lt-focus: 0 0 0 3px rgb(29 92 87 / 0.22);
+
+  /* Layout */
+  --lt-sidebar-w: 232px;
+  --lt-topbar-h: 52px;
+}
