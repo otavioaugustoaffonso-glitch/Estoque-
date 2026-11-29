@@ -49,9 +49,11 @@ export function ProductForm({
   return (
     <form action={action} key={k} noValidate className="rounded-lg border border-border bg-surface p-5 shadow-xs md:p-6">
       {initial?.id && <input type="hidden" name="id" value={initial.id} />}
-      <div className="mb-5">
-        <FormError state={state} />
-      </div>
+      {state?.error && (
+        <div className="mb-5">
+          <FormError state={state} />
+        </div>
+      )}
 
       <Group title="Identificação" description="Como o item é encontrado na empresa e nos fornecedores.">
         <Field label="Nome" htmlFor="name" required error={fe.name} className="sm:col-span-2">

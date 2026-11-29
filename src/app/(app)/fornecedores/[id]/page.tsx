@@ -87,7 +87,7 @@ export default async function SupplierPage({ params, searchParams }: { params: P
             tone: real !== null && s.declared_lead_time_days != null && real > Number(s.declared_lead_time_days) * 1.15 ? "urgent" : "default",
           },
           { label: "Entregas no prazo", value: perf?.deliveries ? pct(Number(perf.on_time_deliveries) / Math.max(1, Number(perf.on_time_deliveries) + Number(perf.late_deliveries))) : "—", hint: perf?.late_deliveries ? `${int(perf.late_deliveries)} com atraso` : undefined },
-          { label: "Atraso médio", value: perf?.avg_delay_days != null ? `${decimal1(Number(perf.avg_delay_days))} d` : "—", hint: "quando atrasa ou não" },
+          { label: "Atraso médio", value: perf?.avg_delay_days != null ? `${decimal1(Number(perf.avg_delay_days))} d` : "—", hint: "média de todas as entregas" },
           { label: "Pedidos abertos", value: int(perf?.open_orders ?? 0), tone: perf?.late_open_orders ? "critical" : "default", hint: perf?.late_open_orders ? `${perf.late_open_orders} já atrasados` : undefined },
           { label: "Total comprado", value: money(Number(perf?.purchased_amount ?? 0)), hint: "pedidos recebidos" },
         ]}

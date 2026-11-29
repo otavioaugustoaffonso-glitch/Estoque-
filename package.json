@@ -15,7 +15,8 @@
     "test:e2e": "node tests/e2e/run.mjs",
     "local:up": "bash scripts/local-supabase/up.sh",
     "local:down": "bash scripts/local-supabase/down.sh",
-    "db:reset:local": "bash scripts/local-supabase/reset-db.sh"
+    "db:reset:local": "bash scripts/local-supabase/reset-db.sh",
+    "demo:seed": "node scripts/demo/seed-demo.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

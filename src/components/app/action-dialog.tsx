@@ -2,9 +2,10 @@
 import * as React from "react";
 import { useActionState } from "react";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { FormError, SubmitButton, useFormFeedback } from "@/components/app/form";
+import { FormError, SubmitButton } from "@/components/app/form";
 import type { FormState } from "@/lib/form-state";
 
 /** Diálogo com formulário ligado a uma ação do servidor. Fecha ao concluir. */
@@ -26,13 +27,22 @@ export function ActionDialog({
   hidden?: Record<string, string>;
 }) {
   const [open, setOpen] = React.useState(false);
-  const [state, formAction] = useActionState(action, undefined);
   const router = useRouter();
-  const onSuccess = React.useCallback(() => {
-    setOpen(false);
-    router.refresh();
-  }, [router]);
-  useFormFeedback(state, onSuccess);
+  // O aviso é disparado aqui (e não num efeito do componente) porque a ação
+  // pode atualizar a página e remover este diálogo antes de o efeito rodar.
+  const wrapped = React.useCallback(
+    async (prev: FormState, form: FormData) => {
+      const r = await action(prev, form);
+      if (r?.ok) {
+        toast.success(r.ok);
+        setOpen(false);
+        router.refresh();
+      }
+      return r;
+    },
+    [action, router],
+  );
+  const [state, formAction] = useActionState(wrapped, undefined);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

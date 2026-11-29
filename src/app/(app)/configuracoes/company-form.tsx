@@ -25,9 +25,11 @@ export function CompanyForm({ initial }: { initial: Record<string, unknown> }) {
   const v = { ...initial, ...(state?.error ? state.values : {}) } as Record<string, unknown>;
   return (
     <form action={action} key={state?.at ?? (state?.error ? "e" + JSON.stringify(state.values).length : 0)} noValidate className="rounded-lg border border-border bg-surface p-5 shadow-xs md:p-6">
-      <div className="mb-4">
-        <FormError state={state?.ok ? undefined : state} />
-      </div>
+      {state?.error && (
+        <div className="mb-4">
+          <FormError state={state} />
+        </div>
+      )}
       <Group title="Dados da empresa">
         <Field label="Nome" htmlFor="name" required>
           <Input id="name" name="name" defaultValue={s(v.name)} />
