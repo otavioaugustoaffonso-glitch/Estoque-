@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
+
+# Adaptador oficial do Next.js (SSR, Server Actions, rotas /api e proxy).
+# Declarado explicitamente para funcionar também em publicações por envio direto.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
