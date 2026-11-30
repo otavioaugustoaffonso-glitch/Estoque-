@@ -130,14 +130,14 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
               (product.active ? (
                 <ConfirmButton
                   action={archiveProductAction.bind(null, id)}
-                  title="Arquivar produto?"
-                  description="Produtos com histórico são arquivados: deixam de aparecer nas listas e alertas, mas todo o histórico é mantido. Produtos sem nenhuma movimentação são excluídos."
-                  confirmLabel="Arquivar"
+                  title="Excluir ou arquivar produto?"
+                  description="Se o produto foi cadastrado por engano (só tem o saldo inicial e nunca entrou em compras), ele é excluído e o código fica livre. Se já tem movimentações, é arquivado: sai das listas e alertas, e o histórico é mantido."
+                  confirmLabel="Confirmar"
                   destructive
                   variant="ghost"
                   size="default"
                 >
-                  Arquivar
+                  Excluir
                 </ConfirmButton>
               ) : (
                 <ConfirmButton action={reactivateProductAction.bind(null, id)} title="Reativar produto?" description="O produto volta a aparecer nas listas, alertas e previsões." confirmLabel="Reativar" size="default">

@@ -150,6 +150,17 @@ describe("movimentações", () => {
     await expectDbError(sql`delete from public.stock_movements where product_id = ${product}`, /não podem ser alteradas/);
   });
 
+  it("produto só com saldo inicial (cadastro errado) pode ser excluído", async () => {
+    const wrong = await createProduct(C.admin, C.companyId, { name: "Cadastro errado" });
+    await asUser(C.admin, (tx) => tx`select public.set_initial_stock(${wrong}, ${C.warehouseId}, 10, 1)`);
+    const [r] = await asUser(C.admin, (tx) => tx`select public.delete_or_archive_product(${wrong}) as r`);
+    expect(r.r).toBe("deleted");
+    const [c] = await sql`select count(*)::int n from public.stock_movements where product_id = ${wrong}`;
+    expect(c.n).toBe(0);
+    // A trava de histórico continua valendo fora da exclusão.
+    await expectDbError(sql`delete from public.stock_movements where product_id = ${product}`, /não podem ser alteradas/);
+  });
+
   it("exclusão controlada arquiva produto com histórico e exclui produto sem histórico", async () => {
     const empty = await createProduct(C.admin, C.companyId, { name: "Sem uso" });
     const [r1] = await asUser(C.admin, (tx) => tx`select public.delete_or_archive_product(${empty}) as r`);

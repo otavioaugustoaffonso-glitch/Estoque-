@@ -77,7 +77,7 @@ export async function archiveProductAction(productId: string): Promise<ActionRes
   const { data, error: e } = await supabase.rpc("delete_or_archive_product", { p_product: productId });
   if (e) return { ok: false, error: friendlyError(e) };
   revalidatePath("/produtos");
-  if (data === "deleted") redirect("/produtos");
+  if (data === "deleted") redirect("/produtos?excluido=1");
   return { ok: true, message: "Produto arquivado. O histórico foi preservado." };
 }
 

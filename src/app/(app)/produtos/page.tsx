@@ -19,7 +19,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 export const metadata: Metadata = { title: "Produtos" };
 const PAGE = 50;
 
-type SP = { q?: string; categoria?: string; situacao?: string; arquivados?: string; pagina?: string };
+type SP = { q?: string; categoria?: string; situacao?: string; arquivados?: string; pagina?: string; excluido?: string };
 
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const ctx = await requireContext();
@@ -46,7 +46,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const total = count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE));
   const qs = (p: number) => {
-    const u = new URLSearchParams(Object.entries({ ...sp, pagina: String(p) }).filter(([, v]) => v) as [string, string][]);
+    const u = new URLSearchParams(Object.entries({ ...sp, excluido: undefined, pagina: String(p) }).filter(([, v]) => v) as [string, string][]);
     return `?${u.toString()}`;
   };
   const exportQs = new URLSearchParams(Object.entries({ q: sp.q, categoria: sp.categoria, situacao: sp.situacao, arquivados: sp.arquivados }).filter(([, v]) => v) as [string, string][]);
@@ -81,6 +81,11 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         }
       />
 
+      {sp.excluido && (
+        <div className="mb-4 rounded-md border border-border bg-normal-bg px-3 py-2 text-[13px] text-normal" role="status">
+          Produto excluído.
+        </div>
+      )}
       <form className="no-print mb-4 flex flex-col gap-2 md:flex-row md:items-center" role="search">
         <Input name="q" defaultValue={q} placeholder="Buscar por nome, código, SKU ou código de barras" className="md:max-w-sm" aria-label="Buscar produtos" />
         <NativeSelect name="categoria" defaultValue={sp.categoria ?? ""} wrapperClassName="md:w-48" aria-label="Categoria">
