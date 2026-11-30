@@ -17,7 +17,14 @@ export async function GET(request: NextRequest) {
   if (code) ok = !(await supabase.auth.exchangeCodeForSession(code)).error;
   else if (tokenHash && type) ok = !(await supabase.auth.verifyOtp({ type, token_hash: tokenHash })).error;
 
-  if (!ok) return NextResponse.redirect(new URL("/entrar?erro=link", url.origin));
+  if (!ok) {
+    // Com o fluxo PKCE, o Supabase já confirmou o e-mail antes de redirecionar
+    // para cá; a troca do código só falha quando o link é aberto em outro
+    // navegador/aparelho. Nesse caso basta entrar com a senha.
+    const failedAtSupabase = url.searchParams.get("error") || url.searchParams.get("error_code");
+    const target = code && !failedAtSupabase ? "/entrar?confirmado=1" : "/entrar?erro=link";
+    return NextResponse.redirect(new URL(target, url.origin));
+  }
 
   // O aceite de privacidade feito no cadastro é gravado ao confirmar o e-mail.
   const { data } = await supabase.auth.getUser();
