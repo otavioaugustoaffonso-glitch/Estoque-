@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "@/components/app/logo";
 import { CoverageBar } from "@/components/app/coverage-bar";
 import { BRAND } from "@/lib/brand";
+import { SUPABASE_MISSING } from "@/lib/env";
 
 const EXAMPLE = [
   { name: "Filtro de óleo", days: 4, lead: 7, status: "critical" as const, note: "Acaba antes da entrega" },
@@ -17,7 +18,18 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <Logo />
         </Link>
         <div className="flex flex-1 items-center py-10">
-          <div className="mx-auto w-full max-w-[380px]">{children}</div>
+          <div className="mx-auto w-full max-w-[380px]">
+            {SUPABASE_MISSING ? (
+              <div role="status">
+                <h1 className="text-[22px] font-semibold tracking-[-0.015em] text-ink">Sistema em configuração</h1>
+                <p className="mt-2 text-[13.5px] text-muted-foreground">
+                  O banco de dados ainda não foi conectado a este endereço. O acesso será liberado assim que a configuração for concluída.
+                </p>
+              </div>
+            ) : (
+              children
+            )}
+          </div>
         </div>
         <p className="text-[12px] text-faint">
           © {new Date().getFullYear()} {BRAND.name} ·{" "}

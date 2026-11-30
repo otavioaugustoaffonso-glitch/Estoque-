@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { PRIVACY_VERSION } from "@/lib/brand";
+import { SUPABASE_MISSING } from "@/lib/env";
 import { can, type MemberRole, type Permission, type PlanFeatures, type SubscriptionStatus } from "@/lib/domain";
 
 export const ACTIVE_COMPANY_COOKIE = "lt_company";
@@ -36,6 +37,7 @@ export type AppContext = {
 
 /** Usuário autenticado (validado no servidor do Supabase Auth). */
 export const getUser = cache(async () => {
+  if (SUPABASE_MISSING) return null;
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   return data.user ?? null;

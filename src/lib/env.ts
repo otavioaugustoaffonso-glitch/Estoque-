@@ -8,3 +8,6 @@ export function assertSupabaseEnv() {
     throw new Error("Configure NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY (veja docs/CONFIGURACAO.md).");
   }
 }
+
+/** true quando as variáveis do Supabase ainda não foram configuradas no servidor. */
+export const SUPABASE_MISSING = !SUPABASE_URL || !SUPABASE_ANON_KEY;
